@@ -1,8 +1,28 @@
 # Risk-Sensitive Reward Composition for Conditional GFlowNets
 
-Risk-sensitive reward aggregation (CVaR + KL-DRO) on an exactly
-enumerable 2-D grid, with a conditional GFlowNet sampler validated
-against exact targets.
+Carine Ribeiro dos Santos and Ina Pöhner ·
+[arXiv:2609.01929](https://arxiv.org/abs/2609.01929)
+
+A flexible protein target holds several conformations, so a candidate
+collects one score per conformation. How those K scores become the single
+reward a GFlowNet needs is an open question: the conformational populations
+are estimated from simulation and are imprecise, and some conformations must
+be bound while others must never be, so a candidate that fails one is
+disqualified however well it scores elsewhere. A weighted sum lets one score
+compensate for another, a Pareto front keeps the disqualified candidate on
+the frontier, and an action mask would have to act before the disqualifying
+scores exist.
+
+Here the reward is composed from a CVaR tail level `β`, which averages only
+the worst `β`-fraction of the scores, and an ambiguity radius `ρ` around the
+stated weights, which widens the set of population estimates the reward must
+survive. Prior multi-objective GFlowNets condition on one point of the weight
+simplex; these parameters condition on a set, and together with a temperature
+and an auxiliary weight they fix the target `p*_c ∝ R(x)^β_t` before any
+training, so a single conditional network is trained on the whole family. The
+synthetic worlds are small enough to list, so every target, the policy's
+terminating distribution and the L1 distance between them are computed in
+closed form.
 
 ## Layout
 
